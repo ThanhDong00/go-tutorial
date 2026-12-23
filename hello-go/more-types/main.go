@@ -118,6 +118,60 @@ func main() {
 	// We can add more than one element at a time.
 	s2 = append(s2, 2, 3, 4)
 	printSlice("s2", s2)
+
+	// ---------------------------------------------------------------------------
+
+	// Range: is a form of the `for` loop over a slice or map
+	// Range: with a slice will return two value: first is the index, second is the copy of the element at that index.
+	var pow = []int{1, 2, 4, 8, 16, 32, 64, 128}
+
+	for i, v := range pow {
+		fmt.Printf("2**%d = %d\n", i, v)
+	}
+
+	// Range: you can skip index or value by using _
+	pow2 := make([]int, 10)
+	for i := range pow2 {
+		pow2[i] = 1 << uint(i) // == 2**i
+	}
+	for _, value := range pow2 {
+		fmt.Printf("%d\n", value)
+	}
+
+	// ---------------------------------------------------------------------------
+
+	// Map: map[KeyType]ValueType
+	// Map: A nil map has no keys, nor can keys be added
+	var m map[string]Vertex     // A nil map => only read => cannot add key
+	m = make(map[string]Vertex) // Initial map => can read and write
+	m["Bell Labs"] = Vertex{40, -74}
+	fmt.Println("Bell Labs", m["Bell Labs"])
+
+	// Map: literals are like struct literals, but key is required
+	var m2 = map[string]Vertex{
+		"Google": Vertex{
+			37, -122,
+		},
+		"Bell Labs": {
+			40, -74,
+		},
+	}
+	fmt.Println(m2)
+
+	// Map: Mutating
+	m3 := make(map[string]int)
+
+	m3["Answer"] = 42
+	fmt.Println("The value:", m3["Answer"])
+
+	m3["Answer"] = 48
+	fmt.Println("The value:", m3["Answer"])
+
+	delete(m3, "Answer")
+	fmt.Println("The value:", m3["Answer"])
+
+	mapValue, ok := m3["Answer"]
+	fmt.Println("The value:", mapValue, "Present?", ok)
 }
 
 func printSlice(s string, x []int) {
